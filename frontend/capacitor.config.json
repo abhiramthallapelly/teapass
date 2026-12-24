@@ -1,0 +1,9 @@
+{
+  "appId": "com.teapass.app",
+  "appName": "TeaPass",
+  "webDir": "dist",
+  "bundledWebRuntime": false,
+  "server": {
+    "androidScheme": "https"
+  }
+}
