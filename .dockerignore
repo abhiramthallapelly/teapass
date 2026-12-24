@@ -1,0 +1,9 @@
+frontend/
+*.apk
+.git/
+.vscode/
+backend/target/
+backend/.env
+backend/.env.*
+!backend/.env.example
+*.log

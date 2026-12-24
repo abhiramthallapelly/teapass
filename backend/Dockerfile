@@ -1,15 +1,12 @@
-# ---- Build Stage ----
-FROM eclipse-temurin:21-jdk-alpine AS build
+# ---- Build Stage (runs from backend/) ----
+FROM maven:3.9.9-eclipse-temurin-21-alpine AS build
 WORKDIR /app
 
-# Copy Maven wrapper and pom first for better Docker layer caching
-COPY .mvn/ .mvn/
-COPY mvnw pom.xml ./
-RUN sed -i 's/\r$//' mvnw && chmod +x mvnw && ./mvnw dependency:go-offline -B
+COPY pom.xml ./pom.xml
+RUN mvn dependency:go-offline -B || true
 
-# Copy source and build production JAR
-COPY src/ src/
-RUN ./mvnw clean package -DskipTests -B
+COPY src ./src
+RUN mvn clean package -DskipTests -B
 
 # ---- Runtime Stage ----
 FROM eclipse-temurin:21-jre-alpine
